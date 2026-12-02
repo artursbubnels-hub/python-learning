@@ -1,7 +1,10 @@
-def analyze_text(text: str) -> tuple[int, int, str]:
-    char_count = len(text)
-    space_count = text.count(" ")
-    uppercase_text = text.upper()
-    return char_count, space_count, uppercase_text
-chars, spaces, upper = analyze_text("Hello world!")
-print(f"Characters: {chars}, Spaces: {spaces}, Uppercase: '{upper}'")
+list = ["servo", "bracket", "bearing", "bolt"]
+print(len(list))
+print(list[0], list[2], list[-1])
+print(list[1:3])
+list.append("gearbox")
+list.insert(0, "frame")
+print(list)
+list.remove("bolt")
+list.pop(-1)
+print(list) 

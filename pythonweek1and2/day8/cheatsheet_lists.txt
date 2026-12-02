@@ -123,3 +123,54 @@ if not fruits:
 numbers = [1, 2, 3, 4, 5]
 numbers = [n for n in numbers if n != 3]
 # [1, 2, 4, 5]
+
+
+
+    parts = ["servo", "bracket", "bearing", "bolt"]
+
+    len(parts)               # 4
+
+    parts[0]                 # "servo"      first
+
+    parts[-1]                # "bolt"       last
+
+    parts[1:3]               # ["bracket", "bearing"]   stops before 3
+
+    parts.append("gearbox")  # add to the end
+
+    parts.insert(0, "frame") # add at a position
+
+    parts.remove("bolt")     # remove by value (first match only)
+
+    last = parts.pop()       # remove the last one AND give it back
+
+    "servo" in parts         # True
+
+    readings = [12, 48, 7, 33, 29, 51, 4]
+
+    min(readings)            # 4
+
+    max(readings)            # 51
+
+    sum(readings)            # 184
+
+    sum(readings) / len(readings)   # the average
+
+    sorted(readings)         # NEW list [4, 7, 12, 29, 33, 48, 51]
+
+    sorted(readings, reverse=True)
+
+    readings.sort()          # sorts readings ITSELF, returns None
+
+    # build a new list from an old one
+
+    high = []
+
+    for value in readings:
+
+        if value > 30:
+
+            high.append(value)
+
+    " ".join(["a", "robot"]) # "a robot"   list of strings -> one string
+

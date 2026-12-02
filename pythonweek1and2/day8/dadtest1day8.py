@@ -1,0 +1,10 @@
+list = ["servo", "bracket", "bearing", "bolt"]
+print(len(list))
+print(list[0], list[2], list[-1])
+print(list[1:3])
+list.append("gearbox")
+list.insert(0, "frame")
+print(list)
+list.remove("bolt")
+list.pop(-1)
+print(list) 
