@@ -1,0 +1,41 @@
+original = [1, 2, 3]
+copy_a = original
+original.append(99)
+print(copy_a)        # [1, 2, 3, 99]
+
+copy_a = original does not copy anything. It gives the same list a second name. There is one list in memory with two labels on it, so a change made through one name shows up through the other. To get a real, separate copy you need original.copy().
+
+This is not a quirk to memorise and forget. Python treats every list, dictionary and object this way, and you'll meet it again in Week 3 with classes. Exercise 4 asks you to predict the output before you run it. Write your prediction down first. If you get it wrong, that's the most useful wrong answer of the week.
+
+Cheat sheet — write this out by hand
+
+parts = ["servo", "bracket", "bearing"]
+prices = [12.5, 3.0, 5.75]
+
+# enumerate: position AND value together
+for i, part in enumerate(parts, start=1):
+    print(f"{i}. {part}")        # 1. servo   2. bracket ...
+
+# zip: two lists side by side, one pair per pass
+for part, price in zip(parts, prices):
+    print(part, price)
+
+# copying
+b = a              # SAME list, second name
+b = a.copy()       # a real, separate copy
+
+# a grid is a list of lists: [row][column]
+grid = [[1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9]]
+grid[1][2]         # 6       row 1, column 2
+grid[1]            # [4, 5, 6]
+
+# sort by a rule you choose
+sorted(names, key=len)                     # by length
+sorted(pairs, key=lambda p: p[1])          # by the second value
+sorted(pairs, key=lambda p: p[1], reverse=True)
+
+# list comprehension: a loop that builds a list, in one line
+squares = [n * n for n in range(1, 6)]           # [1, 4, 9, 16, 25]
+evens = [x for x in range(1, 21) if x % 2 == 0
