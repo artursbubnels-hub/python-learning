@@ -1,10 +1,4 @@
+import json
 
-from random import randint
-
-
-rolls = (randint(1,6)+randint(1,6) for _ in range(10000))
-total = {i:0 for i in range(2, 13)}
-for i in rolls:
-    total[i]+=1
-percentage = {i: 100*j/10000 for i, j in total.items()}
-percentage
+with open("week3_data-config.json", "w") as file:
+    json.dump(DEFAULTS, file, indent=4)

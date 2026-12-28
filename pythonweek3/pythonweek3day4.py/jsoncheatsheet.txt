@@ -1,0 +1,41 @@
+import json
+
+robot = {"name": "arm01", "joints": 6, "online": True}
+
+# string <-> Python (the s is for string)
+text = json.dumps(robot)          # '{"name": "arm01", "joints": 6, "online": true}'
+type(text)                        # <class 'str'>
+json.loads(text)                  # {'name': 'arm01', 'joints': 6, 'online': True}
+
+# readable output: indent for anything a human will open
+json.dumps({"a": 1, "b": [1, 2]}, indent=2)
+# {
+#   "a": 1,
+#   "b": [
+#     1,
+#     2
+#   ]
+# }
+
+# file <-> Python (no s)
+with open("robot.json", "w") as f:
+    json.dump(robot, f, indent=2)
+with open("robot.json") as f:
+    loaded = json.load(f)
+loaded == robot                   # True
+
+# the JSON words become Python words
+json.loads('[true, false, null]')       # [True, False, None]
+
+# keys always come back as strings
+json.loads(json.dumps({1: "a"}))        # {'1': 'a'}
+
+# settings: defaults first, then the file's values on top
+defaults = {"speed": 50, "unit": "mm"}
+settings = defaults.copy()        # a real copy, not a second name
+settings.update({"speed": 80})    # overwrite only what the file has
+settings                          # {'speed': 80, 'unit': 'mm'}
+defaults                          # {'speed': 50, 'unit': 'mm'}  unchanged
+
+# keep only the newest 5 items of a list
+[21, 22, 23, 24, 25, 26][-5:]     # [22, 23, 24, 25, 26]
