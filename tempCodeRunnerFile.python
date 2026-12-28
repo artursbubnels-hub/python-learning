@@ -1,6 +1,10 @@
-values = [3, 7, 3, 1, 7, 9, 1, 3]
-unique_values = []
-for value in values:
-    if value not in unique_values:
-        unique_values.append(value)
-print(unique_values)
+
+from random import randint
+
+
+rolls = (randint(1,6)+randint(1,6) for _ in range(10000))
+total = {i:0 for i in range(2, 13)}
+for i in rolls:
+    total[i]+=1
+percentage = {i: 100*j/10000 for i, j in total.items()}
+percentage
