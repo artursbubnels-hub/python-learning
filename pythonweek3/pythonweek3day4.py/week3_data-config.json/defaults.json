@@ -1,0 +1,1 @@
+DEFAULTS = {"speed": 50, "unit": "mm", "verbose": False, "retries": 3}
